@@ -10,14 +10,14 @@ import (
 	"time"
 
 	"github.com/nats-io/nats.go"
-	"github.com/vertikon/mcp-hulk/internal/core/cache"
-	"github.com/vertikon/mcp-hulk/internal/core/config"
-	"github.com/vertikon/mcp-hulk/internal/core/engine"
-	"github.com/vertikon/mcp-hulk/internal/core/events"
-	"github.com/vertikon/mcp-hulk/internal/core/scheduler"
-	"github.com/vertikon/mcp-hulk/internal/observability"
-	"github.com/vertikon/mcp-hulk/pkg/httpserver"
-	"github.com/vertikon/mcp-hulk/pkg/logger"
+	"github.com/vertikon/mcp-oms-core/internal/core/cache"
+	"github.com/vertikon/mcp-oms-core/internal/core/config"
+	"github.com/vertikon/mcp-oms-core/internal/core/engine"
+	"github.com/vertikon/mcp-oms-core/internal/core/events"
+	"github.com/vertikon/mcp-oms-core/internal/core/scheduler"
+	"github.com/vertikon/mcp-oms-core/internal/observability"
+	"github.com/vertikon/mcp-oms-core/pkg/httpserver"
+	"github.com/vertikon/mcp-oms-core/pkg/logger"
 	"go.uber.org/zap"
 )
 
@@ -43,7 +43,7 @@ func main() {
 	// Initialize observability
 	var tracerProvider *observability.TracerProvider
 	if cfg.Telemetry.Tracing.Enabled {
-		tracerProvider, err = observability.InitTracing("mcp-hulk", cfg.Telemetry.Tracing.Endpoint)
+		tracerProvider, err = observability.InitTracing("mcp-oms-core", cfg.Telemetry.Tracing.Endpoint)
 		if err != nil {
 			logger.Error("Failed to initialize tracing", zap.Error(err))
 		} else {
